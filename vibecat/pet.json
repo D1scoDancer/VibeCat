@@ -1,7 +1,7 @@
 {
   "id": "vibecat",
   "displayName": "VibeCat",
-  "description": "Рыжий котёнок в наушниках. Шевелит хвостом, печатает лапками и проверяет работу с лупой.",
+  "description": "A low-poly ginger kitten in white headphones and a pink bow. VibeCat types while Codex works and checks the result with a magnifying glass.",
   "spritesheetPath": "spritesheet.webp",
   "animations": {
     "idle": {"fps": 12.5, "frames": [
