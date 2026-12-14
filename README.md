@@ -1,6 +1,6 @@
 # VibeCat для Codex CLI
 
-Рыжий котёнок в белых наушниках кивает в такт музыке, печатает лапками и проверяет результат с лупой.
+Рыжий котёнок в белых наушниках печатает лапками и проверяет результат с лупой. В перерывах он моргает и слегка шевелит хвостом.
 
 **[Скачать VibeCat-codex.zip](https://github.com/D1scoDancer/VibeCat/releases/latest/download/VibeCat-codex.zip)** · [Все версии](https://github.com/D1scoDancer/VibeCat/releases)
 
@@ -20,7 +20,11 @@ mkdir -p "$dest"
 cp -i vibecat/pet.json vibecat/spritesheet.webp "$dest/"
 ```
 
-При обновлении подтвердите замену обоих файлов. Сборка для установки не требуется.
+## Обновление
+
+1. Скачайте и распакуйте [последний релиз](https://github.com/D1scoDancer/VibeCat/releases/latest/download/VibeCat-codex.zip) или выполните `git pull --ff-only` в клоне на ветке `main`.
+2. Повторите копирование из раздела «Установка». Подтвердите замену **обоих** файлов. В `pet.json` записан порядок кадров, а в `spritesheet.webp` — сами кадры.
+3. В открытом сеансе Codex CLI снова введите `/pets vibecat`, чтобы загрузить новую версию. Сборка не требуется.
 
 ## Если котёнок не появляется
 
