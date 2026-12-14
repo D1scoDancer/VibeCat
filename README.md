@@ -10,7 +10,7 @@
 
 1. Скачайте и распакуйте `VibeCat-codex.zip`. Внутри находится папка `vibecat` с файлами `pet.json` и `spritesheet.webp`.
 2. Перенесите папку `vibecat` целиком в `~/.codex/pets/`. Если задана переменная `CODEX_HOME`, используйте `$CODEX_HOME/pets/`.
-3. Откройте Codex CLI и введите `/pets VibeCat`. Команда `/pets` открывает список питомцев, а `/pets off` отключает их.
+3. Откройте Codex CLI и введите `/pets vibecat` строчными буквами. Можно также открыть список командой `/pets` и выбрать **VibeCat**. Команда `/pets off` отключает питомца.
 
 На macOS и Linux для второго шага можно выполнить эти команды из каталога, где лежит папка `vibecat`, или из корня клонированного репозитория.
 
@@ -24,6 +24,7 @@ cp -i vibecat/pet.json vibecat/spritesheet.webp "$dest/"
 
 ## Если котёнок не появляется
 
+- При ошибке `Failed to load pet: load ambient pet` проверьте регистр. В команде `/pets vibecat` используется точное имя папки `vibecat`. В меню котёнок отображается как **VibeCat**.
 - Проверьте путь к манифесту. По умолчанию это `~/.codex/pets/vibecat/pet.json`. Рядом с ним должен лежать `spritesheet.webp`.
 - Используйте iTerm2 версии 3.6 или новее либо терминал с поддержкой Kitty Graphics или Sixel. Запустите Codex вне tmux и Zellij. Подробнее в [документации о питомцах Codex CLI](https://learn.chatgpt.com/docs/pets).
 
