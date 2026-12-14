@@ -1,20 +1,42 @@
-# Пека для Codex
+# VibeCat для Codex CLI
 
-Пека — жёлтый питомец с прищуром и широкой ухмылкой.
+Рыжий котёнок в белых наушниках кивает в такт музыке, печатает лапками и проверяет результат с лупой.
 
-![Анимации Пеки](preview.gif)
+**[Скачать VibeCat-codex.zip](https://github.com/D1scoDancer/VibeCat/releases/latest/download/VibeCat-codex.zip)** · [Все версии](https://github.com/D1scoDancer/VibeCat/releases)
 
-## Установка в Codex CLI
+![Девять анимаций VibeCat](vibecat-preview.gif)
 
-Выполните из корня репозитория.
+## Установка
+
+1. Скачайте и распакуйте `VibeCat-codex.zip`. Внутри находится папка `vibecat` с файлами `pet.json` и `spritesheet.webp`.
+2. Перенесите папку `vibecat` целиком в `~/.codex/pets/`. Если задана переменная `CODEX_HOME`, используйте `$CODEX_HOME/pets/`.
+3. Откройте Codex CLI и введите `/pets VibeCat`. Команда `/pets` открывает список питомцев, а `/pets off` отключает их.
+
+На macOS и Linux для второго шага можно выполнить эти команды из каталога, где лежит папка `vibecat`, или из корня клонированного репозитория.
 
 ```sh
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/pets"
-cp -Rn peka "${CODEX_HOME:-$HOME/.codex}/pets/"
+dest="${CODEX_HOME:-$HOME/.codex}/pets/vibecat"
+mkdir -p "$dest"
+cp -i vibecat/pet.json vibecat/spritesheet.webp "$dest/"
 ```
 
-Откройте `/pets` в Codex и выберите **Пека**.
+При обновлении подтвердите замену обоих файлов. Сборка для установки не требуется.
 
-В папке `peka` лежат манифест и таблица спрайтов 1536 × 1872 с девятью анимациями. В `spritesheet-v2.png` сохранена полная таблица 1536 × 2288, включая 16 направлений взгляда.
+## Если котёнок не появляется
 
-[Документация Codex о питомцах](https://developers.openai.com/codex/pets?surface=cli)
+- Проверьте путь к манифесту. По умолчанию это `~/.codex/pets/vibecat/pet.json`. Рядом с ним должен лежать `spritesheet.webp`.
+- Используйте iTerm2 версии 3.6 или новее либо терминал с поддержкой Kitty Graphics или Sixel. Запустите Codex вне tmux и Zellij. Подробнее в [документации о питомцах Codex CLI](https://learn.chatgpt.com/docs/pets).
+
+## Сборка из исходников
+
+В основе VibeCat лежит [второй вариант персонажа](concepts/kitten-v2.png). В [artwork](artwork) сохранены исходные позы и запросы для ImageGen. Скрипт [build.py](build.py) собирает 57 кадров размером 192 × 208 пикселей в девять рядов.
+
+Чтобы пересобрать [таблицу WebP](vibecat/spritesheet.webp), GIF-превью и архив, установите [uv](https://docs.astral.sh/uv/) и выполните из корня репозитория
+
+```sh
+uv run --with pillow==13.0.0 python build.py
+```
+
+## Благодарности
+
+VibeCat — форк [Snikimonkd/peka](https://github.com/Snikimonkd/peka). У Пеки позаимствована структура пакета. В архив VibeCat входят только манифест и спрайты котёнка.
